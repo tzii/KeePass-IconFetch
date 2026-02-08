@@ -1,5 +1,5 @@
-﻿
-namespace YetAnotherFaviconDownloader.UI
+
+namespace KeePassIconFetch.UI
 {
     partial class DownloadProvider
     {

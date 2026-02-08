@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace YetAnotherFaviconDownloader
+namespace KeePassIconFetch
 {
     public enum FaviconDownloaderExceptionStatus
     {

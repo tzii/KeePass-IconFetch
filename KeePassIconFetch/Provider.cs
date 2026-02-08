@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
-namespace YetAnotherFaviconDownloader
+namespace KeePassIconFetch
 {
     public class Provider
     {

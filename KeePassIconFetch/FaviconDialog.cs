@@ -9,7 +9,7 @@ using System.ComponentModel;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace YetAnotherFaviconDownloader
+namespace KeePassIconFetch
 {
     public sealed class FaviconDialog
     {
@@ -57,7 +57,7 @@ namespace YetAnotherFaviconDownloader
 
             // Status Progress Form
             Form fStatusDialog;
-            logger = StatusUtil.CreateStatusDialog(pluginHost.MainWindow, out fStatusDialog, "Yet Another Favicon Downloader", "Downloading favicons...", true, false);
+            logger = StatusUtil.CreateStatusDialog(pluginHost.MainWindow, out fStatusDialog, "KeePass IconFetch", "Downloading favicons...", true, false);
 
             // Block UI
             pluginHost.MainWindow.UIBlockInteraction(true);
@@ -119,9 +119,9 @@ namespace YetAnotherFaviconDownloader
             FaviconDownloader.Proxy = Util.GetKeePassProxy();
 
             // Get config options
-            bool skipExisting = YetAnotherFaviconDownloaderExt.Config.GetSkipExistingIcons();
-            bool useFallback = YetAnotherFaviconDownloaderExt.Config.GetUseFallbackProviders();
-            string iconPrefix = YetAnotherFaviconDownloaderExt.Config.GetIconNamePrefix();
+            bool skipExisting = KeePassIconFetchExt.Config.GetSkipExistingIcons();
+            bool useFallback = KeePassIconFetchExt.Config.GetUseFallbackProviders();
+            string iconPrefix = KeePassIconFetchExt.Config.GetIconNamePrefix();
 
             using (ManualResetEvent waiter = new ManualResetEvent(false))
             {
@@ -157,7 +157,7 @@ namespace YetAnotherFaviconDownloader
                                 if (url == string.Empty)
                                 {
                                     // If the user wants to use the title field, let's give it a try
-                                    if (YetAnotherFaviconDownloaderExt.Config.GetUseTitleField())
+                                    if (KeePassIconFetchExt.Config.GetUseTitleField())
                                     {
                                         url = entry.Strings.ReadSafe(PwDefs.TitleField);
                                         // Resolve placeholders in title too
@@ -316,7 +316,7 @@ namespace YetAnotherFaviconDownloader
             if (progress.Error > 0)
                 statusParts.Add(string.Format("Error: {0}", progress.Error));
             
-            status = "YAFD: " + string.Join(" / ", statusParts.ToArray()) + ".";
+            status = "KeePass IconFetch: " + string.Join(" / ", statusParts.ToArray()) + ".";
 
             // Prevents inserting duplicate icons
             MergeCustomIcons(icons);
@@ -335,7 +335,7 @@ namespace YetAnotherFaviconDownloader
         {
             logger.SetProgress((uint)progress.Percent);
             
-            string statusText = string.Format("YAFD: Success: {0} / Skipped: {1} / Not Found: {2} / Error: {3} / Remaining: {4}", 
+            string statusText = string.Format("KeePass IconFetch: Success: {0} / Skipped: {1} / Not Found: {2} / Error: {3} / Remaining: {4}", 
                 progress.Success, progress.Skipped, progress.NotFound, progress.Error, progress.Remaining);
             
             logger.SetText(statusText, LogStatusType.Info);
@@ -391,7 +391,7 @@ namespace YetAnotherFaviconDownloader
 
             // Update entries (avoid cross-thread operation with other plugins)
             // Only touch entries that actually changed
-            bool updateLastModified = YetAnotherFaviconDownloaderExt.Config.GetUpdateLastModified();
+            bool updateLastModified = KeePassIconFetchExt.Config.GetUpdateLastModified();
             foreach (PwEntry entry in entries)
             {
                 // You can't touch this (oh-oh oh oh oh-oh-oh)
@@ -414,7 +414,7 @@ namespace YetAnotherFaviconDownloader
             pluginHost.MainWindow.SetStatusEx(status);
 
             // Auto-save if enabled and there were actual changes
-            if (actualChanges > 0 && YetAnotherFaviconDownloaderExt.Config.GetAutoSaveDatabase())
+            if (actualChanges > 0 && KeePassIconFetchExt.Config.GetAutoSaveDatabase())
             {
                 try
                 {

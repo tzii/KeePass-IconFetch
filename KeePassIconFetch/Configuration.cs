@@ -1,6 +1,6 @@
 using KeePass.App.Configuration;
 
-namespace YetAnotherFaviconDownloader
+namespace KeePassIconFetch
 {
     public sealed class Configuration
     {
@@ -9,7 +9,7 @@ namespace YetAnotherFaviconDownloader
         /// <summary>
         /// Plugin name used on settings to avoid collisions
         /// </summary>
-        private const string pluginName = "YetAnotherFaviconDownloader.";
+        private const string pluginName = "KeePassIconFetch.";
 
         /// <summary>
         /// Automatic prefix URLs with http(s):// setting (https first, then http)
@@ -48,7 +48,7 @@ namespace YetAnotherFaviconDownloader
         private bool? m_skipExistingIcons = null;
 
         /// <summary>
-        /// Custom icon name prefix (default: "yafd-", can be empty)
+        /// Custom icon name prefix (default: "kpif-", can be empty)
         /// </summary>
         private const string iconNamePrefix = pluginName + "IconNamePrefix";
         private string m_iconNamePrefix = null;
@@ -190,7 +190,7 @@ namespace YetAnotherFaviconDownloader
         {
             if (!m_iconNamePrefixLoaded)
             {
-                m_iconNamePrefix = config.GetString(iconNamePrefix, "yafd-");
+                m_iconNamePrefix = config.GetString(iconNamePrefix, "kpif-");
                 m_iconNamePrefixLoaded = true;
             }
 

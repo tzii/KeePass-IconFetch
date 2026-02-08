@@ -9,7 +9,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace YetAnotherFaviconDownloader
+namespace KeePassIconFetch
 {
     [System.ComponentModel.DesignerCategory("")]
     public sealed class FaviconDownloader : WebClient
@@ -121,7 +121,7 @@ namespace YetAnotherFaviconDownloader
             // Load timeout from config
             try
             {
-                timeoutMs = YetAnotherFaviconDownloaderExt.Config.GetConnectionTimeout() * 1000;
+                timeoutMs = KeePassIconFetchExt.Config.GetConnectionTimeout() * 1000;
                 readWriteTimeoutMs = timeoutMs * 3;
             }
             catch { }
@@ -129,7 +129,7 @@ namespace YetAnotherFaviconDownloader
             // Load SSL validation setting (stored per-instance, applied per-request)
             try
             {
-                allowInvalidCertificates = YetAnotherFaviconDownloaderExt.Config.GetAllowInvalidCertificates();
+                allowInvalidCertificates = KeePassIconFetchExt.Config.GetAllowInvalidCertificates();
             }
             catch { }
         }
@@ -400,7 +400,7 @@ namespace YetAnotherFaviconDownloader
             }
 
             // Check if fallback is enabled
-            if (!YetAnotherFaviconDownloaderExt.Config.GetUseFallbackProviders())
+            if (!KeePassIconFetchExt.Config.GetUseFallbackProviders())
             {
                 throw new FaviconDownloaderException(FaviconDownloaderExceptionStatus.NotFound);
             }
@@ -504,12 +504,13 @@ namespace YetAnotherFaviconDownloader
             }
             catch { }
 
-            var providerURL = YetAnotherFaviconDownloaderExt.Config.GetCustomDownloadProvider();
-            var iconSize = YetAnotherFaviconDownloaderExt.Config.GetMaximumIconSize().ToString();
+            var providerURL = KeePassIconFetchExt.Config.GetCustomDownloadProvider();
+            var iconSize = KeePassIconFetchExt.Config.GetMaximumIconSize().ToString();
 
             // Support more placeholders
             providerURL = Regex.Replace(providerURL, "{URL:HOST}", hostname, RegexOptions.IgnoreCase);
             providerURL = Regex.Replace(providerURL, "{URL:SCM}", scheme, RegexOptions.IgnoreCase);
+            providerURL = Regex.Replace(providerURL, "{KPIF:ICON_SIZE}", iconSize, RegexOptions.IgnoreCase);
             providerURL = Regex.Replace(providerURL, "{YAFD:ICON_SIZE}", iconSize, RegexOptions.IgnoreCase);
 
             Uri address = new Uri(providerURL);
@@ -635,9 +636,13 @@ namespace YetAnotherFaviconDownloader
                 response = base.GetWebResponse(request);
                 responseUri = response.ResponseUri;
             }
-            catch (WebException)
+            catch (WebException ex)
             {
-                // not handling here
+                if (ex.Response != null)
+                {
+                    responseUri = ex.Response.ResponseUri;
+                }
+                throw;
             }
 
             return response;
@@ -686,8 +691,10 @@ namespace YetAnotherFaviconDownloader
                 return Uri.TryCreate(url, UriKind.Absolute, out result);
             }
 
-            // Check if automatic prefix is enabled, OR if we are forcing it (Android/Title cases)
-            if (!force && !YetAnotherFaviconDownloaderExt.Config.GetAutomaticPrefixURLs())
+            // Always try to prefix URLs that look like domains (contain a dot)
+            // The "Automatic prefix URLs" setting only gates ambiguous entries without dots
+            bool looksLikeDomain = url.Contains(".") && !url.Contains(" ");
+            if (!force && !looksLikeDomain && !KeePassIconFetchExt.Config.GetAutomaticPrefixURLs())
             {
                 return false;
             }
@@ -786,7 +793,7 @@ namespace YetAnotherFaviconDownloader
             }
 
             List<IconCandidate> candidates = new List<IconCandidate>();
-            int targetSize = YetAnotherFaviconDownloaderExt.Config.GetMaximumIconSize();
+            int targetSize = KeePassIconFetchExt.Config.GetMaximumIconSize();
 
             // Loops through each <link> tag
             foreach (Match linkTag in linkTags.Matches(html))
@@ -948,7 +955,7 @@ namespace YetAnotherFaviconDownloader
             }
 
             int MaxWidth, MaxHeight;
-            MaxWidth = MaxHeight = YetAnotherFaviconDownloaderExt.Config.GetMaximumIconSize();
+            MaxWidth = MaxHeight = KeePassIconFetchExt.Config.GetMaximumIconSize();
 
             Image image;
             try

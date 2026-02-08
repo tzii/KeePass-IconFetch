@@ -4,7 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace YetAnotherFaviconDownloader
+namespace KeePassIconFetch
 {
     /// <summary>
     /// Comprehensive mapping of Android package names to web domains
@@ -38,7 +38,7 @@ namespace YetAnotherFaviconDownloader
                 {
                     // Try to load from embedded resource
                     var assembly = Assembly.GetExecutingAssembly();
-                    var resourceName = "YetAnotherFaviconDownloader.Resources.android-mappings.json";
+                    var resourceName = "KeePassIconFetch.Resources.android-mappings.json";
                     
                     using (Stream stream = assembly.GetManifestResourceStream(resourceName))
                     {

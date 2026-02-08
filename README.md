@@ -19,7 +19,7 @@
 
 ## Overview
 
-_KeePass IconFetch_ (formerly Yet Another Favicon Downloader Enhanced) is a significantly improved fork of the original YAFD plugin for _KeePass_ 2.x. It allows you to quickly download favicons for your password entries with enhanced reliability, more features, and better icon detection.
+_KeePass IconFetch_ is a significantly improved fork of the original [Yet Another Favicon Downloader](https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader) plugin for _KeePass_ 2.x. It allows you to quickly download favicons for your password entries with enhanced reliability, more features, and better icon detection.
 
 ### Features
 
@@ -31,7 +31,7 @@ _KeePass IconFetch_ (formerly Yet Another Favicon Downloader Enhanced) is a sign
   - Download entries without a URL field (automatically uses Title field)
   - Automatically resize icons (scales down to configurable max size, default 128x128 px)
   - **Skip entries with existing icons** (optional)
-  - **Configurable icon name prefix** (default: `yafd-`, can be removed)
+  - **Configurable icon name prefix** (default: `kpif-`, can be removed)
 - **Enhanced Icon Detection**
   - Prioritizes high-quality `apple-touch-icon` images
   - Detects `favicon-32x32.png`, `favicon-96x96.png`, and other modern patterns
@@ -60,7 +60,7 @@ _KeePass IconFetch_ (formerly Yet Another Favicon Downloader Enhanced) is a sign
 | 🔧 **Fixed FaviconKit** | Removed dead provider, added Icon Horse & Clearbit |
 | 🔧 **Ghost Modifications Fixed** | Database only marked modified when icons actually change |
 | ✨ **Skip Existing Icons** | Option to skip entries that already have custom icons |
-| ✨ **Configurable Prefix** | `yafd-` prefix can be customized or removed |
+| **Configurable Prefix** | `kpif-` prefix can be customized or removed |
 | ✨ **Android URL Support** | 300+ app mappings for `androidapp://` URLs |
 | ✨ **Fallback Providers** | Auto-retry with Google, DuckDuckGo, Icon Horse, Yandex |
 | ✨ **Self-signed Certs** | Support for internal servers with self-signed SSL |
@@ -83,8 +83,8 @@ _KeePass IconFetch_ (formerly Yet Another Favicon Downloader Enhanced) is a sign
 
 ## Installation
 
-- Download the [latest release](https://github.com/tzii/Keepass-Favicon-Enhanced/releases/latest).
-- Copy _YetAnotherFaviconDownloader.plgx_ into _KeePass_ plugins folder.
+- Download the [latest release](https://github.com/tzii/KeePass-IconFetch/releases/latest).
+- Copy _KeePassIconFetch.plgx_ into _KeePass_ plugins folder.
 - Restart _KeePass_ in order to load the plugin.
 
 ## Usage
@@ -103,7 +103,7 @@ You can also select one group and click _Download Favicons_ to download _favicon
 
 ## Configuration
 
-Access settings via **Tools → Yet Another Favicon Downloader**:
+Access settings via **Tools → KeePass IconFetch**:
 
 ### Basic Settings
 
@@ -128,7 +128,7 @@ Access settings via **Tools → Yet Another Favicon Downloader**:
 |---------|-------------|---------|
 | **Maximum icon size** | 16x16 to 128x128 pixels | 128x128 |
 | **Connection timeout** | 5 to 60 seconds | 15s |
-| **Configure icon name prefix** | Prefix for icon names (can be empty) | `yafd-` |
+| **Configure icon name prefix** | Prefix for icon names (can be empty) | `kpif-` |
 | **Custom download provider** | Use a specific favicon API | None |
 
 ## Android URL Support
@@ -168,13 +168,13 @@ When setting up a custom provider, use these placeholders:
 |-------------|-------------|---------|
 | `{URL:HOST}` | The domain name | `example.com` |
 | `{URL:SCM}` | The URL scheme | `https` |
-| `{YAFD:ICON_SIZE}` | Maximum icon size setting | `128` |
+| `{KPIF:ICON_SIZE}` | Maximum icon size setting | `128` |
 
 ### Example Provider URLs
 
 ```
 # Google (with scheme fix)
-https://www.google.com/s2/favicons?domain={URL:SCM}://{URL:HOST}&sz={YAFD:ICON_SIZE}
+https://www.google.com/s2/favicons?domain={URL:SCM}://{URL:HOST}&sz={KPIF:ICON_SIZE}
 
 # DuckDuckGo
 https://icons.duckduckgo.com/ip3/{URL:HOST}.ico
@@ -188,7 +188,7 @@ https://logo.clearbit.com/{URL:HOST}
 
 ## Changelog
 
-See the [Releases section](https://github.com/tzii/Keepass-Favicon-Enhanced/releases) for more details of each release.
+See the [Releases section](https://github.com/tzii/KeePass-IconFetch/releases) for more details of each release.
 
 ### Enhanced Edition Changes
 
@@ -210,13 +210,13 @@ See the [Releases section](https://github.com/tzii/Keepass-Favicon-Enhanced/rele
 
 ## Contributing
 
-Have a bug or a feature request? Please first search for [open and closed issues](https://github.com/tzii/Keepass-Favicon-Enhanced/issues?q=is%3Aissue). If your problem or idea is not addressed yet, [please open a new issue](https://github.com/tzii/Keepass-Favicon-Enhanced/issues/new).
+Have a bug or a feature request? Please first search for [open and closed issues](https://github.com/tzii/KeePass-IconFetch/issues?q=is%3Aissue). If your problem or idea is not addressed yet, [please open a new issue](https://github.com/tzii/KeePass-IconFetch/issues/new).
 
 ## Copyright and license
 
-_Yet Another Favicon Downloader Enhanced_ source code is licensed under the [MIT License](LICENSE).
+_KeePass IconFetch_ source code is licensed under the [MIT License](LICENSE).
 
-Original plugin by [navossoc](https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader).
+Originally based on [Yet Another Favicon Downloader](https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader) by [navossoc](https://github.com/navossoc).
 
 [Documentation](docs/README.md) is licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/).
 

@@ -12,17 +12,24 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
     - name: Download KeePass
       run: |
-        & curl.exe -L -o KeePass.zip "https://sourceforge.net/projects/keepass/files/KeePass%202.x/2.54/KeePass-2.54.zip/download"
+        & curl.exe -L -o KeePass.zip "https://sourceforge.net/projects/keepass/files/KeePass%202.x/2.57.2/KeePass-2.57.2.zip/download"
         Expand-Archive -Path "KeePass.zip" -DestinationPath "KeePass"
+
+    - name: Resolve KeePass path
+      shell: pwsh
+      run: |
+        $kp = Get-ChildItem -Path "$PWD\KeePass" -Recurse -Filter KeePass.exe | Select-Object -First 1
+        if (-not $kp) { throw "KeePass.exe not found after unzip" }
+        "KEEPASS=$($kp.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+        Write-Host "Using KeePass at $($kp.FullName)"
 
     - name: Build PLGX
       shell: cmd
       run: |
-        set KEEPASS=%CD%\KeePass\KeePass.exe
         plgx-build.bat no-pause
 
     - name: Upload PLGX

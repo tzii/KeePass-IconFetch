@@ -1,10 +1,10 @@
-﻿using KeePass.Plugins;
+using KeePass.Plugins;
 using KeePass.Resources;
 using KeePassLib.Utility;
 using System;
 using System.Windows.Forms;
 
-namespace YetAnotherFaviconDownloader.UI
+namespace KeePassIconFetch.UI
 {
     public partial class DownloadProvider : Form
     {
@@ -26,7 +26,7 @@ namespace YetAnotherFaviconDownloader.UI
             cboProviderList.Items.AddRange(ProviderList.GetDefaultList());
 
             // Lookup provider on list
-            var url = YetAnotherFaviconDownloaderExt.Config.GetCustomDownloadProvider();
+            var url = KeePassIconFetchExt.Config.GetCustomDownloadProvider();
             var provider = ProviderList.FindByURL(url);
             if (provider == null)
             {
@@ -99,7 +99,7 @@ namespace YetAnotherFaviconDownloader.UI
                 ProviderList.SetCustomProviderURL(url);
             }
 
-            YetAnotherFaviconDownloaderExt.Config.SetCustomDownloadProvider(provider.URL);
+            KeePassIconFetchExt.Config.SetCustomDownloadProvider(provider.URL);
 
             Close();
         }

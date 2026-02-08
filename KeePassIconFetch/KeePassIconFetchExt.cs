@@ -8,9 +8,9 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace YetAnotherFaviconDownloader
+namespace KeePassIconFetch
 {
-    public sealed class YetAnotherFaviconDownloaderExt : Plugin
+    public sealed class KeePassIconFetchExt : Plugin
     {
         // Public RSA Key (4096 bits)
         private static readonly string UpdateKey =
@@ -28,7 +28,7 @@ namespace YetAnotherFaviconDownloader
 
         public override string UpdateUrl
         {
-            get { return "https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader/raw/master/VERSION"; }
+            get { return "https://github.com/tzii/KeePass-IconFetch/raw/master/VERSION"; }
         }
 
         // Custom settings
@@ -37,7 +37,7 @@ namespace YetAnotherFaviconDownloader
         // Plugin host interface
         private IPluginHost pluginHost;
 
-        // Icon used by YAFD menus
+        // Icon used by KPIF menus
         private Image menuImage;
 
         // Entry Context Menu
@@ -52,16 +52,16 @@ namespace YetAnotherFaviconDownloader
 
         // Tools Menu
         private ToolStripSeparator toolsMenuSeparator;
-        private ToolStripMenuItem toolsMenuYAFD;
+        private ToolStripMenuItem toolsMenuKPIF;
 
-        // YAFD SubItems - Original
+        // KPIF SubItems - Original
         private ToolStripMenuItem toolsSubItemsPrefixURLsItem;
         private ToolStripMenuItem toolsSubItemsTitleFieldItem;
         private ToolStripMenuItem toolsSubItemsUpdateModifiedItem;
         private ToolStripMenuItem toolsSubItemsMaximumIconSizeItems;
         private ToolStripMenuItem toolsSubItemsDownloadProviderItem;
 
-        // YAFD SubItems - New
+        // KPIF SubItems - New
         private ToolStripMenuItem toolsSubItemsSkipExistingItem;
         private ToolStripMenuItem toolsSubItemsIconPrefixItem;
         private ToolStripMenuItem toolsSubItemsAllowInvalidCertsItem;
@@ -69,13 +69,13 @@ namespace YetAnotherFaviconDownloader
         private ToolStripMenuItem toolsSubItemsAutoSaveItem;
         private ToolStripMenuItem toolsSubItemsFallbackProvidersItem;
 
-        // YAFD Icon SubItems
+        // KPIF Icon SubItems
         const int iconSizeMin = 16;
         const int iconSizeMax = 128;
         const int iconSizeIncr = 16;
         private List<ToolStripMenuItem> toolsMaxIconSizeSubItems;
 
-        // YAFD Timeout SubItems
+        // KPIF Timeout SubItems
         private List<ToolStripMenuItem> toolsTimeoutSubItems;
 
         public override bool Initialize(IPluginHost host)
@@ -118,7 +118,7 @@ namespace YetAnotherFaviconDownloader
 
             //////////////////////////////////////////////////////////////////////////
 
-            // Tools -> YAFD -> SubItems
+            // Tools -> KPIF -> SubItems
 
             // Automatic prefix URLs with http(s)://
             toolsSubItemsPrefixURLsItem = new ToolStripMenuItem("Automatic prefix URLs with http(s)://", null, PrefixURLsMenu_Click);
@@ -148,7 +148,7 @@ namespace YetAnotherFaviconDownloader
             toolsSubItemsAutoSaveItem = new ToolStripMenuItem("Auto-save database after download", null, AutoSaveMenu_Click);
             toolsSubItemsAutoSaveItem.Checked = Config.GetAutoSaveDatabase();
 
-            // Tools -> YAFD -> Maximum icon size -> SubItems
+            // Tools -> KPIF -> Maximum icon size -> SubItems
             toolsMaxIconSizeSubItems = new List<ToolStripMenuItem>();
 
             // 16x16 ~ 128x128
@@ -167,7 +167,7 @@ namespace YetAnotherFaviconDownloader
 
             toolsSubItemsMaximumIconSizeItems = new ToolStripMenuItem("Maximum icon size", (Image)pluginHost.Resources.GetObject("B16x16_Edit"), toolsMaxIconSizeSubItems.ToArray());
 
-            // Tools -> YAFD -> Connection timeout -> SubItems
+            // Tools -> KPIF -> Connection timeout -> SubItems
             toolsTimeoutSubItems = new List<ToolStripMenuItem>();
             int[] timeoutValues = new int[] { 5, 10, 15, 20, 30, 60 };
             int currentTimeout = Config.GetConnectionTimeout();
@@ -195,34 +195,34 @@ namespace YetAnotherFaviconDownloader
             toolsMenuSeparator = new ToolStripSeparator();
 
             // Build menu with proper separators
-            toolsMenuYAFD = new ToolStripMenuItem("Yet Another Favicon Downloader", menuImage);
+            toolsMenuKPIF = new ToolStripMenuItem("KeePass IconFetch", menuImage);
             
             // Basic settings
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsPrefixURLsItem);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsTitleFieldItem);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsUpdateModifiedItem);
-            toolsMenuYAFD.DropDownItems.Add(new ToolStripSeparator());
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsPrefixURLsItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsTitleFieldItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsUpdateModifiedItem);
+            toolsMenuKPIF.DropDownItems.Add(new ToolStripSeparator());
             
             // Enhanced settings
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsSkipExistingItem);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsFallbackProvidersItem);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsAllowInvalidCertsItem);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsAutoSaveItem);
-            toolsMenuYAFD.DropDownItems.Add(new ToolStripSeparator());
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsSkipExistingItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsFallbackProvidersItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsAllowInvalidCertsItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsAutoSaveItem);
+            toolsMenuKPIF.DropDownItems.Add(new ToolStripSeparator());
             
             // Advanced settings
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsMaximumIconSizeItems);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsTimeoutItem);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsIconPrefixItem);
-            toolsMenuYAFD.DropDownItems.Add(toolsSubItemsDownloadProviderItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsMaximumIconSizeItems);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsTimeoutItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsIconPrefixItem);
+            toolsMenuKPIF.DropDownItems.Add(toolsSubItemsDownloadProviderItem);
             
 #if DEBUG
-            toolsMenuYAFD.DropDownItems.Add(new ToolStripSeparator());
-            toolsMenuYAFD.DropDownItems.Add(new ToolStripMenuItem("Reset Icons", null, ResetIconsMenu_Click));
+            toolsMenuKPIF.DropDownItems.Add(new ToolStripSeparator());
+            toolsMenuKPIF.DropDownItems.Add(new ToolStripMenuItem("Reset Icons", null, ResetIconsMenu_Click));
 #endif
 
             pluginHost.MainWindow.ToolsMenu.DropDownItems.Add(toolsMenuSeparator);
-            pluginHost.MainWindow.ToolsMenu.DropDownItems.Add(toolsMenuYAFD);
+            pluginHost.MainWindow.ToolsMenu.DropDownItems.Add(toolsMenuKPIF);
 
             return true;
         }
@@ -277,7 +277,7 @@ namespace YetAnotherFaviconDownloader
 #if DEBUG
             // Remove Tools menu items
             pluginHost.MainWindow.ToolsMenu.DropDownItems.Remove(toolsMenuSeparator);
-            pluginHost.MainWindow.ToolsMenu.DropDownItems.Remove(toolsMenuYAFD);
+            pluginHost.MainWindow.ToolsMenu.DropDownItems.Remove(toolsMenuKPIF);
 #endif
         }
 
